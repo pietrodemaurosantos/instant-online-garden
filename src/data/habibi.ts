@@ -31,7 +31,7 @@ export const RESTAURANT = {
   deliveryProvider: "Keeta",
   deliveryUrl:
     "https://fooddelivery-eu.mykeeta.com/mpweb/shop_golden?useShopPoi=1&channel=googlemap&shopId=159408481&cityId=102302389&lch=default%7E*googlemap%7E*BR%7E*159408481&locale=pt-BR&region=BR&utm_source=organic&utm_medium=others&utm_campaign=googlemap",
-  instagramUrl: null as string | null,
+  instagramUrl: "https://www.instagram.com/habibibeirut.sp/reels/",
 } as const;
 
 export const MENU_CATEGORIES: { id: MenuCategory; label: string }[] = [

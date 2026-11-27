@@ -335,7 +335,6 @@ function Index() {
                </RestaurantLink>
                <RestaurantLink
                 href={RESTAURANT.instagramUrl}
-                 pendingTitle="Aguardando o perfil oficial do restaurante no Instagram"
                 className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-accent"
               >
                 Instagram

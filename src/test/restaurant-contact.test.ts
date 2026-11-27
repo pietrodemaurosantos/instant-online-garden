@@ -30,7 +30,9 @@ describe("Restaurant contact destinations", () => {
     expect(url.searchParams.get("locale")).toBe("pt-BR");
   });
 
-  it("does not send customers to a generic Instagram home page", () => {
-    expect(RESTAURANT.instagramUrl).toBeNull();
+  it("opens the restaurant's own Instagram profile", () => {
+    const url = new URL(RESTAURANT.instagramUrl ?? "");
+    expect(url.hostname).toBe("www.instagram.com");
+    expect(url.pathname).toBe("/habibibeirut.sp/reels/");
   });
 });
