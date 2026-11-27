@@ -296,13 +296,20 @@ function Index() {
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                 <span>{RESTAURANT.address}</span>
               </li>
-              <li className="flex items-center gap-3">
-                <Clock className="h-5 w-5 shrink-0 text-primary" />
-                <div>
+              <li className="flex items-start gap-3">
+                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                <div className="w-full max-w-sm">
                   <p className="font-medium">Horários de funcionamento</p>
-                  <a href={RESTAURANT.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-muted-foreground underline underline-offset-4">
-                    Consultar horários da semana no Google Maps
-                  </a>
+                  <dl className="mt-3 space-y-2 text-muted-foreground">
+                    {RESTAURANT.weeklyHours.map(({ day, opens, closes }) => (
+                      <div key={day} className="flex justify-between gap-4">
+                        <dt>{day}</dt>
+                        <dd className="shrink-0 tabular-nums">
+                          <time dateTime={opens}>{opens}</time>–<time dateTime={closes}>{closes}</time>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
               </li>
               <li className="flex items-center gap-3">
