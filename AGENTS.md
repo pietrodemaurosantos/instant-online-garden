@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep restaurant destinations in the shared restaurant data and render external action links through RestaurantLink; unverified destinations stay disabled rather than sending visitors to a generic homepage.

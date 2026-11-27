@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Clock, ExternalLink, MapPin, Phone, Star } from "lucide-react";
+import { RestaurantLink } from "@/components/restaurant-link";
 
 import heroShawarma from "@/assets/hero-shawarma.jpg";
 import bowlShawarma from "@/assets/bowl-shawarma.jpg";
@@ -68,14 +69,14 @@ function Index() {
               Onde Estamos
             </a>
           </div>
-          <a
+          <RestaurantLink
             href={RESTAURANT.ifoodUrl}
-            target="_blank"
-            rel="noreferrer"
+            variant="default"
+            pendingTitle="Aguardando o link oficial da loja no iFood"
             className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
           >
             Pedir on-line
-          </a>
+          </RestaurantLink>
         </nav>
 
         <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-16 pt-20 md:pb-24">
@@ -97,7 +98,7 @@ function Index() {
               Ver cardápio
             </a>
             <a
-              href={RESTAURANT.mapsUrl}
+              href={RESTAURANT.directionsUrl}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-hero-foreground/30 px-7 py-3.5 text-sm font-medium text-hero-foreground transition-colors hover:bg-hero-foreground/10"
@@ -298,7 +299,12 @@ function Index() {
               </li>
               <li className="flex items-center gap-3">
                 <Clock className="h-5 w-5 shrink-0 text-primary" />
-                <span>{RESTAURANT.hours}</span>
+                <div>
+                  <p className="font-medium">Horários de funcionamento</p>
+                  <a href={RESTAURANT.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-muted-foreground underline underline-offset-4">
+                    Consultar horários da semana no Google Maps
+                  </a>
+                </div>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 shrink-0 text-primary" />
@@ -314,39 +320,34 @@ function Index() {
               Refeição no local ou peça pelo delivery.
             </p>
             <div className="flex flex-wrap gap-3">
-              <a
+               <RestaurantLink
                 href={RESTAURANT.ifoodUrl}
-                target="_blank"
-                rel="noreferrer"
+                 variant="default"
+                 pendingTitle="Aguardando o link oficial da loja no iFood"
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
               >
                 Pedir no iFood
                 <ExternalLink className="h-4 w-4" />
-              </a>
-              <a
+               </RestaurantLink>
+               <RestaurantLink
                 href={RESTAURANT.whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-accent"
               >
-                WhatsApp
-              </a>
-              <a
+                 Conversar no WhatsApp
+               </RestaurantLink>
+               <RestaurantLink
                 href={RESTAURANT.instagramUrl}
-                target="_blank"
-                rel="noreferrer"
+                 pendingTitle="Aguardando o perfil oficial do restaurante no Instagram"
                 className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-accent"
               >
                 Instagram
-              </a>
-              <a
+               </RestaurantLink>
+               <RestaurantLink
                 href={RESTAURANT.mapsUrl}
-                target="_blank"
-                rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-accent"
               >
                 Abrir no Google Maps
-              </a>
+               </RestaurantLink>
             </div>
           </div>
         </div>

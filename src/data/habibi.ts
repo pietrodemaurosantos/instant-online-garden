@@ -21,14 +21,15 @@ export const RESTAURANT = {
   rating: "4,7",
   reviewCount: 141,
   priceRange: "R$ 20–40 por pessoa",
-  hours: "Aberto · Fecha às 22:00",
   address: "R. Cubatão, 687 - Vila Mariana, São Paulo - SP, 04013-002",
   phoneDisplay: "(11) 98497-7542",
-  whatsappUrl: "https://wa.me/5511984977542",
+  whatsappUrl: "https://wa.me/5511984977542?text=Ol%C3%A1%2C%20Habibi%20Beirut!%20Gostaria%20de%20falar%20com%20voc%C3%AAs.",
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Habibi+Beirut+R.+Cubat%C3%A3o+687+Vila+Mariana+S%C3%A3o+Paulo",
-  ifoodUrl: "https://www.ifood.com.br/",
-  instagramUrl: "https://www.instagram.com/",
+  directionsUrl:
+    "https://www.google.com/maps/dir/?api=1&destination=Habibi+Beirut+R.+Cubat%C3%A3o+687+Vila+Mariana+S%C3%A3o+Paulo",
+  ifoodUrl: null as string | null,
+  instagramUrl: null as string | null,
 } as const;
 
 export const MENU_CATEGORIES: { id: MenuCategory; label: string }[] = [
