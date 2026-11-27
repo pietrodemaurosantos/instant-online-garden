@@ -21,8 +21,13 @@ describe("Restaurant contact destinations", () => {
     expect(url.searchParams.get("destination")).toBe("Habibi Beirut R. Cubatão 687 Vila Mariana São Paulo");
   });
 
-  it("does not send orders to a generic iFood home page", () => {
-    expect(RESTAURANT.ifoodUrl).toBeNull();
+  it("opens the restaurant's own Keeta shop for delivery", () => {
+    const url = new URL(RESTAURANT.deliveryUrl);
+    expect(url.hostname).toBe("fooddelivery-eu.mykeeta.com");
+    expect(url.pathname).toBe("/mpweb/shop_golden");
+    expect(url.searchParams.get("shopId")).toBe("159408481");
+    expect(url.searchParams.get("cityId")).toBe("102302389");
+    expect(url.searchParams.get("locale")).toBe("pt-BR");
   });
 
   it("does not send customers to a generic Instagram home page", () => {

@@ -70,9 +70,8 @@ function Index() {
             </a>
           </div>
           <RestaurantLink
-            href={RESTAURANT.ifoodUrl}
+            href={RESTAURANT.deliveryUrl}
             variant="default"
-            pendingTitle="Aguardando o link oficial da loja no iFood"
             className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
           >
             Pedir on-line
@@ -317,16 +316,15 @@ function Index() {
 
           <div className="flex flex-col gap-3 md:col-span-6 md:items-end">
             <p className="text-sm text-muted-foreground">
-              Refeição no local ou peça pelo delivery.
+              Refeição no local ou peça pelo delivery na Keeta.
             </p>
             <div className="flex flex-wrap gap-3">
                <RestaurantLink
-                href={RESTAURANT.ifoodUrl}
+                href={RESTAURANT.deliveryUrl}
                  variant="default"
-                 pendingTitle="Aguardando o link oficial da loja no iFood"
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
               >
-                Pedir no iFood
+                Pedir no Keeta
                 <ExternalLink className="h-4 w-4" />
                </RestaurantLink>
                <RestaurantLink

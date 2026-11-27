@@ -28,7 +28,9 @@ export const RESTAURANT = {
     "https://www.google.com/maps/search/?api=1&query=Habibi+Beirut+R.+Cubat%C3%A3o+687+Vila+Mariana+S%C3%A3o+Paulo",
   directionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=Habibi+Beirut+R.+Cubat%C3%A3o+687+Vila+Mariana+S%C3%A3o+Paulo",
-  ifoodUrl: null as string | null,
+  deliveryProvider: "Keeta",
+  deliveryUrl:
+    "https://fooddelivery-eu.mykeeta.com/mpweb/shop_golden?useShopPoi=1&channel=googlemap&shopId=159408481&cityId=102302389&lch=default%7E*googlemap%7E*BR%7E*159408481&locale=pt-BR&region=BR&utm_source=organic&utm_medium=others&utm_campaign=googlemap",
   instagramUrl: null as string | null,
 } as const;
 
