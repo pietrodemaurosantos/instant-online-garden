@@ -1,23 +1,359 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { Clock, ExternalLink, MapPin, Phone, Star } from "lucide-react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import heroShawarma from "@/assets/hero-shawarma.jpg";
+import bowlShawarma from "@/assets/bowl-shawarma.jpg";
+import limonadasImg from "@/assets/limonadas.jpg";
+import {
+  MENU_CATEGORIES,
+  MENU_ITEMS,
+  RESTAURANT,
+  REVIEWS,
+  type MenuCategory,
+} from "@/data/habibi";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Habibi Beirut — Comida de Rua Libanesa na Vila Mariana" },
+      {
+        name: "description",
+        content:
+          "Shawarmas artesanais, bowls, falafel e limonadas caseiras de rosas e za'atar na R. Cubatão, 687 — Vila Mariana, São Paulo. Nota 4,7 no Google.",
+      },
+      { property: "og:title", content: "Habibi Beirut — Comida de Rua Libanesa na Vila Mariana" },
+      {
+        property: "og:description",
+        content:
+          "Shawarmas artesanais, bowls, falafel e limonadas caseiras na Vila Mariana, São Paulo.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [activeCategory, setActiveCategory] = useState<MenuCategory>("shawarmas");
+  const visibleItems = MENU_ITEMS.filter((item) => item.category === activeCategory);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Hero full-bleed */}
+      <header className="relative min-h-[88vh] flex flex-col justify-between overflow-hidden bg-hero-overlay text-hero-foreground">
+        <img
+          src={heroShawarma}
+          alt="Shawarma artesanal libanês do Habibi Beirut servido com calda de romã e ervas frescas"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-55"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-hero-overlay via-hero-overlay/45 to-hero-overlay/60" />
+
+        <nav className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
+          <a href="#" className="font-display text-2xl font-semibold tracking-tight">
+            {RESTAURANT.name}
+          </a>
+          <div className="hidden items-center gap-8 text-sm font-medium text-hero-muted md:flex">
+            <a href="#cardapio" className="transition-colors hover:text-hero-foreground">
+              Cardápio
+            </a>
+            <a href="#sobre" className="transition-colors hover:text-hero-foreground">
+              A Casa
+            </a>
+            <a href="#avaliacoes" className="transition-colors hover:text-hero-foreground">
+              Avaliações
+            </a>
+            <a href="#localizacao" className="transition-colors hover:text-hero-foreground">
+              Onde Estamos
+            </a>
+          </div>
+          <a
+            href={RESTAURANT.ifoodUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            Pedir on-line
+          </a>
+        </nav>
+
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-16 pt-20 md:pb-24">
+          <p className="text-sm font-medium uppercase tracking-[0.2em] text-hero-muted">
+            Vila Mariana · São Paulo · {RESTAURANT.rating} ★ ({RESTAURANT.reviewCount} avaliações)
+          </p>
+          <h1 className="mt-4 max-w-3xl text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+            Comida de rua de Beirute, feita na hora.
+          </h1>
+          <p className="mt-6 max-w-xl text-lg text-hero-muted">
+            Shawarmas suculentos, bowls completos e limonadas artesanais de rosas e za&apos;atar
+            preparados ao vivo no balcão da Rua Cubatão.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href="#cardapio"
+              className="inline-flex items-center justify-center rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              Ver cardápio
+            </a>
+            <a
+              href={RESTAURANT.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-hero-foreground/30 px-7 py-3.5 text-sm font-medium text-hero-foreground transition-colors hover:bg-hero-foreground/10"
+            >
+              <MapPin className="h-4 w-4" />
+              Como chegar
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        {/* Cardápio */}
+        <section id="cardapio" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
+                Cardápio &amp; Destaques
+              </h2>
+              <p className="mt-3 max-w-xl text-muted-foreground">
+                Disponível nos tamanhos Regular e Lendário, com molhos generosos de romã, manga e
+                picante. Média de {RESTAURANT.priceRange}.
+              </p>
+            </div>
+            <div
+              role="tablist"
+              aria-label="Categorias do cardápio"
+              className="flex flex-wrap gap-2"
+            >
+              {MENU_CATEGORIES.map((category) => {
+                const isActive = category.id === activeCategory;
+                return (
+                  <button
+                    key={category.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveCategory(category.id)}
+                    className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                      isActive
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-secondary text-secondary-foreground hover:bg-accent"
+                    }`}
+                  >
+                    {category.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleItems.map((item) => (
+              <article
+                key={item.id}
+                className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-xl font-semibold leading-snug text-card-foreground">
+                      {item.name}
+                    </h3>
+                    {item.badge && (
+                      <span
+                        className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                          item.badge === "Veggie"
+                            ? "bg-olive text-olive-foreground"
+                            : "bg-secondary text-secondary-foreground"
+                        }`}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Galeria visual */}
+          <div className="mt-14 grid gap-6 md:grid-cols-2">
+            <figure className="overflow-hidden rounded-2xl bg-surface-warm">
+              <img
+                src={bowlShawarma}
+                alt="Bowl de shawarma com batatas coradas, salada fresca, picles e molho de romã"
+                className="h-80 w-full object-cover"
+              />
+              <figcaption className="p-5 text-sm text-muted-foreground">
+                <strong className="font-medium text-foreground">Bowls de Shawarma</strong> —
+                batatas coradas, salada fresca, picles, carne temperada e molhos à escolha.
+              </figcaption>
+            </figure>
+            <figure className="overflow-hidden rounded-2xl bg-surface-warm">
+              <img
+                src={limonadasImg}
+                alt="Limonadas artesanais de água de rosas e za'atar servidas com gelo"
+                className="h-80 w-full object-cover"
+              />
+              <figcaption className="p-5 text-sm text-muted-foreground">
+                <strong className="font-medium text-foreground">Limonadas da Casa</strong> — rosas,
+                za&apos;atar e pistache preparadas na hora, além da caipirinha de za&apos;atar.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        {/* Sobre a Casa */}
+        <section id="sobre" className="bg-surface-warm py-20 md:py-28">
+          <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-12 md:items-center">
+            <div className="md:col-span-7">
+              <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
+                Sahtein, habibi. A casa é sua.
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-muted-foreground">
+                No Habibi Beirut, a cozinha é 100% aberta e o Chef Ralph prepara cada shawarma ao
+                vivo no balcão, com pão levinho, ingredientes frescos e molhos sem miséria. Do
+                almoço rápido ao jantar descontraído com música boa e fitas cassete na decoração,
+                trazemos o espírito autêntico da comida de rua libanesa para a Vila Mariana.
+              </p>
+            </div>
+            <dl className="grid grid-cols-2 gap-6 border-t border-border pt-6 md:col-span-5 md:border-l md:border-t-0 md:pl-10 md:pt-0">
+              <div>
+                <dt className="text-sm text-muted-foreground">Avaliação Google</dt>
+                <dd className="mt-1 font-display text-3xl font-semibold text-primary">
+                  {RESTAURANT.rating} ★
+                </dd>
+              </div>
+              <div>
+                <dt className="text-sm text-muted-foreground">Avaliações</dt>
+                <dd className="mt-1 font-display text-3xl font-semibold">
+                  {RESTAURANT.reviewCount}+
+                </dd>
+              </div>
+              <div>
+                <dt className="text-sm text-muted-foreground">Faixa de preço</dt>
+                <dd className="mt-1 font-display text-2xl font-semibold">R$ 20–40</dd>
+              </div>
+              <div>
+                <dt className="text-sm text-muted-foreground">Atendimento</dt>
+                <dd className="mt-1 font-display text-2xl font-semibold">Salão &amp; Delivery</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        {/* Avaliações */}
+        <section id="avaliacoes" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
+                O que dizem por aqui
+              </h2>
+              <p className="mt-3 max-w-xl text-muted-foreground">
+                Avaliações reais de quem já provou nossos shawarmas, bowls e limonadas no Google.
+              </p>
+            </div>
+            <div className="inline-flex items-center gap-2 text-sm font-medium text-foreground">
+              <Star className="h-5 w-5 fill-gold text-gold" />
+              <span>
+                {RESTAURANT.rating} de 5 · {RESTAURANT.reviewCount} avaliações
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {REVIEWS.map((review) => (
+              <blockquote
+                key={review.id}
+                className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6"
+              >
+                <p className="text-base leading-relaxed text-card-foreground">
+                  &ldquo;{review.text}&rdquo;
+                </p>
+                <footer className="mt-5 flex items-center justify-between border-t border-border pt-4 text-sm">
+                  <span className="font-medium text-foreground">{review.author}</span>
+                  <span className="text-muted-foreground">{review.meta}</span>
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      {/* Onde Estamos & Rodapé */}
+      <footer id="localizacao" className="border-t border-border bg-surface-warm">
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-12 md:items-start">
+          <div className="md:col-span-6">
+            <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
+              Visite o {RESTAURANT.name}
+            </h2>
+            <ul className="mt-6 space-y-4 text-sm text-foreground">
+              <li className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                <span>{RESTAURANT.address}</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Clock className="h-5 w-5 shrink-0 text-primary" />
+                <span>{RESTAURANT.hours}</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="h-5 w-5 shrink-0 text-primary" />
+                <a href={RESTAURANT.whatsappUrl} target="_blank" rel="noreferrer" className="hover:underline">
+                  {RESTAURANT.phoneDisplay}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="flex flex-col gap-3 md:col-span-6 md:items-end">
+            <p className="text-sm text-muted-foreground">
+              Refeição no local ou peça pelo delivery.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={RESTAURANT.ifoodUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                Pedir no iFood
+                <ExternalLink className="h-4 w-4" />
+              </a>
+              <a
+                href={RESTAURANT.whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+              >
+                WhatsApp
+              </a>
+              <a
+                href={RESTAURANT.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+              >
+                Instagram
+              </a>
+              <a
+                href={RESTAURANT.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+              >
+                Abrir no Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+        <div className="border-t border-border py-6 text-center text-xs text-muted-foreground">
+          © {new Date().getFullYear()} {RESTAURANT.name} · Vila Mariana, São Paulo
+        </div>
+      </footer>
     </div>
   );
 }
