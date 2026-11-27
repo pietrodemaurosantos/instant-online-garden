@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep restaurant destinations in the shared restaurant data and render external action links through RestaurantLink; unverified destinations stay disabled rather than sending visitors to a generic homepage.
+- Keep menu photography in a category-keyed data module and select it with the same active category as menu items, so unrelated photos cannot remain visible when tabs change.

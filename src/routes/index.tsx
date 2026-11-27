@@ -2,10 +2,9 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Clock, ExternalLink, MapPin, Phone, Star } from "lucide-react";
 import { RestaurantLink } from "@/components/restaurant-link";
-
-import heroShawarma from "@/assets/hero-shawarma.jpg";
-import bowlShawarma from "@/assets/bowl-shawarma.jpg";
-import limonadasImg from "@/assets/limonadas.jpg";
+import { Button } from "@/components/ui/button";
+import fachada from "@/assets/habibi-fachada.jpg.asset.json";
+import { MENU_PHOTOS } from "@/data/menu-photos";
 import {
   MENU_CATEGORIES,
   MENU_ITEMS,
@@ -39,15 +38,16 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [activeCategory, setActiveCategory] = useState<MenuCategory>("shawarmas");
   const visibleItems = MENU_ITEMS.filter((item) => item.category === activeCategory);
+  const activePhoto = MENU_PHOTOS[activeCategory];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Hero full-bleed */}
       <header className="relative min-h-[88vh] flex flex-col justify-between overflow-hidden bg-hero-overlay text-hero-foreground">
         <img
-          src={heroShawarma}
-          alt="Shawarma artesanal libanês do Habibi Beirut servido com calda de romã e ervas frescas"
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-55"
+          src={fachada.url}
+          alt="Fachada azul do Habibi Beirut, com mesas laranjas e cadeiras azuis na Rua Cubatão"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-hero-overlay via-hero-overlay/45 to-hero-overlay/60" />
 
@@ -130,11 +130,12 @@ function Index() {
               {MENU_CATEGORIES.map((category) => {
                 const isActive = category.id === activeCategory;
                 return (
-                  <button
+                  <Button
                     key={category.id}
                     type="button"
                     role="tab"
                     aria-selected={isActive}
+                    aria-controls="fotos-cardapio"
                     onClick={() => setActiveCategory(category.id)}
                     className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                       isActive
@@ -143,7 +144,7 @@ function Index() {
                     }`}
                   >
                     {category.label}
-                  </button>
+                  </Button>
                 );
               })}
             </div>
@@ -180,31 +181,18 @@ function Index() {
             ))}
           </div>
 
-          {/* Galeria visual */}
-          <div className="mt-14 grid gap-6 md:grid-cols-2">
-            <figure className="overflow-hidden rounded-2xl bg-surface-warm">
-              <img
-                src={bowlShawarma}
-                alt="Bowl de shawarma com batatas coradas, salada fresca, picles e molho de romã"
-                className="h-80 w-full object-cover"
-              />
-              <figcaption className="p-5 text-sm text-muted-foreground">
-                <strong className="font-medium text-foreground">Bowls de Shawarma</strong> —
-                batatas coradas, salada fresca, picles, carne temperada e molhos à escolha.
-              </figcaption>
-            </figure>
-            <figure className="overflow-hidden rounded-2xl bg-surface-warm">
-              <img
-                src={limonadasImg}
-                alt="Limonadas artesanais de água de rosas e za'atar servidas com gelo"
-                className="h-80 w-full object-cover"
-              />
-              <figcaption className="p-5 text-sm text-muted-foreground">
-                <strong className="font-medium text-foreground">Limonadas da Casa</strong> — rosas,
-                za&apos;atar e pistache preparadas na hora, além da caipirinha de za&apos;atar.
-              </figcaption>
-            </figure>
-          </div>
+          <figure id="fotos-cardapio" className="mt-14 overflow-hidden rounded-lg bg-surface-warm">
+            <img
+              src={activePhoto.src}
+              alt={activePhoto.alt}
+              className="aspect-[4/3] w-full object-cover md:aspect-[16/9]"
+              loading="lazy"
+            />
+            <figcaption className="p-5 text-sm text-muted-foreground">
+              <strong className="font-medium text-foreground">{activePhoto.title}</strong> — {activePhoto.description}
+              <span className="mt-2 block text-xs">Imagem ilustrativa.</span>
+            </figcaption>
+          </figure>
         </section>
 
         {/* Sobre a Casa */}
