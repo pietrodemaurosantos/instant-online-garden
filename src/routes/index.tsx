@@ -254,7 +254,7 @@ function Index() {
                 O que dizem por aqui
               </h2>
               <p className="mt-3 max-w-xl text-muted-foreground">
-                Avaliações reais de quem já provou nossos shawarmas, bowls e limonadas no Google.
+                Avaliações reais do Google de quem já provou nossos shawarmas, bowls e limonadas.
               </p>
             </div>
             <div className="inline-flex items-center gap-2 text-sm font-medium text-foreground">
