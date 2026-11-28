@@ -6,6 +6,8 @@ export interface MenuItem {
   description: string;
   category: MenuCategory;
   badge?: string;
+  prices?: { label: string; amount: number }[];
+  options?: { label: string; choices: string[] }[];
 }
 
 export interface Review {
@@ -51,21 +53,590 @@ export const MENU_CATEGORIES: { id: MenuCategory; label: string }[] = [
 ];
 
 export const MENU_ITEMS: MenuItem[] = [
-  { id: "tradicional", name: "Shawarma Tradicional de Carne", description: "Pão levinho recheado com carne bem temperada, vegetais frescos e molhos da casa.", category: "shawarmas", badge: "Mais pedido" },
-  { id: "pistache", name: "Shawarma de Pistache", description: "Combinação autoral com pistache crocante e calda de romã agridoce.", category: "shawarmas", badge: "Mais pedido" },
-  { id: "trufada", name: "Carne Trufada com Parmesão", description: "Carne suculenta com toque trufado, parmesão e molhos artesanais.", category: "shawarmas", badge: "Mais pedido" },
-  { id: "frango-tropical", name: "Frango Tropical", description: "Frango temperado no estilo libanês servido quentinho com molhos especiais.", category: "shawarmas", badge: "Mais pedido" },
-  { id: "falafel", name: "Shawarma de Falafel", description: "Bolinhos crocantes de grão-de-bico temperados com ervas frescas e tahine.", category: "shawarmas", badge: "Veggie" },
-  { id: "gyro", name: "Gyro", description: "Clássico mediterrâneo preparado na hora com molhos generosos.", category: "shawarmas" },
-  { id: "bowls", name: "Bowls de Shawarma", description: "Refeição completa com carne à escolha, batatas coradas, salada fresca, picles e molhos.", category: "bowls", badge: "Mais pedido" },
-  { id: "caixa-familiar", name: "Caixa Familiar", description: "Ideal para compartilhar a comida de rua libanesa em casa ou com amigos.", category: "bowls", badge: "Mais pedido" },
-  { id: "limonada-rosas", name: "Limonada de Rosas", description: "Limonada caseira perfumada com água de rosas, leve e refrescante.", category: "bebidas", badge: "Mais pedido" },
-  { id: "limonada-zaatar", name: "Limonada de Za'atar", description: "Receita exclusiva da casa com toque aromático de za'atar libanês.", category: "bebidas" },
-  { id: "limonada-pistache", name: "Limonada de Pistache", description: "Refrescante e cremosa, preparada artesanalmente no balcão.", category: "bebidas" },
-  { id: "caipirinha-zaatar", name: "Caipirinha de Za'atar", description: "O drink assinatura da casa, disponível também em garrafa para levar.", category: "bebidas" },
-  { id: "heineken", name: "Heineken", description: "Cerveja gelada para acompanhar seu shawarma ou bowl.", category: "bebidas" },
-  { id: "shawarma-doce", name: "Shawarma Doce", description: "Versão doce do nosso clássico para fechar a refeição com chave de ouro.", category: "doces", badge: "Mais pedido" },
-  { id: "morango-dubai", name: "Morango Dubai", description: "Morangos frescos cobertos com chocolate da torneira.", category: "doces" },
+  {
+    "id": "tradicional-frango",
+    "name": "Shawarma Tradicional de Frango",
+    "description": "Pão recém-assado, alface, tomate, picles, calda de romã e molho de alho tradicional ou picante.",
+    "category": "shawarmas",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 28
+      },
+      {
+        "label": "Lendário",
+        "amount": 33
+      }
+    ]
+  },
+  {
+    "id": "tradicional-falafel",
+    "name": "Shawarma Tradicional de Falafel",
+    "description": "Pão recém-assado, alface, tomate, picles, calda de romã e molho de alho tradicional ou picante. Falafel com tahine.",
+    "category": "shawarmas",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 28
+      },
+      {
+        "label": "Lendário",
+        "amount": 33
+      }
+    ]
+  },
+  {
+    "id": "tradicional-carne",
+    "name": "Shawarma Tradicional de Carne",
+    "description": "Pão recém-assado, alface, tomate, picles, calda de romã e molho de alho tradicional ou picante. Carne com cebola ao sumac e tahine.",
+    "category": "shawarmas",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 33
+      },
+      {
+        "label": "Lendário",
+        "amount": 38
+      }
+    ]
+  },
+  {
+    "id": "tradicional-misto",
+    "name": "Shawarma Tradicional de Misto",
+    "description": "Pão recém-assado, alface, tomate, picles, calda de romã e molho de alho tradicional ou picante.",
+    "category": "shawarmas",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 30
+      },
+      {
+        "label": "Lendário",
+        "amount": 35
+      }
+    ]
+  },
+  {
+    "id": "habibi-frango",
+    "name": "Habibi Beirut Shawarma de Frango",
+    "description": "Pão recém-assado, alface, tomate e picles, finalizado com molho branco e um toque de zaatar.",
+    "category": "shawarmas",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 28
+      },
+      {
+        "label": "Lendário",
+        "amount": 33
+      }
+    ]
+  },
+  {
+    "id": "habibi-falafel",
+    "name": "Habibi Beirut Shawarma de Falafel",
+    "description": "Pão recém-assado, alface, tomate e picles, finalizado com molho branco e um toque de zaatar.",
+    "category": "shawarmas",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 28
+      },
+      {
+        "label": "Lendário",
+        "amount": 33
+      }
+    ]
+  },
+  {
+    "id": "habibi-carne",
+    "name": "Habibi Beirut Shawarma de Carne",
+    "description": "Pão recém-assado, alface, tomate e picles, finalizado com molho branco e um toque de zaatar.",
+    "category": "shawarmas",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 33
+      },
+      {
+        "label": "Lendário",
+        "amount": 38
+      }
+    ]
+  },
+  {
+    "id": "habibi-misto",
+    "name": "Habibi Beirut Shawarma de Misto",
+    "description": "Pão recém-assado, alface, tomate e picles, finalizado com molho branco e um toque de zaatar.",
+    "category": "shawarmas",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 30
+      },
+      {
+        "label": "Lendário",
+        "amount": 35
+      }
+    ]
+  },
+  {
+    "id": "trufada",
+    "name": "Carne Trufada com Parmesão",
+    "description": "Carne, alface, tomate, parmesão, calda de romã e molho trufado.",
+    "category": "shawarmas",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 35
+      },
+      {
+        "label": "Lendário",
+        "amount": 40
+      }
+    ]
+  },
+  {
+    "id": "frango-tropical",
+    "name": "Frango Tropical",
+    "description": "Frango, alface, batata com coentro, picles, molho branco e molho de manga.",
+    "category": "shawarmas",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 35
+      },
+      {
+        "label": "Lendário",
+        "amount": 40
+      }
+    ]
+  },
+  {
+    "id": "pistache",
+    "name": "Shawarma de Pistache",
+    "description": "Carne, picles, hortelã, calda de romã, molho de pistache e farofa de pistache.",
+    "category": "shawarmas",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 35
+      },
+      {
+        "label": "Lendário",
+        "amount": 40
+      }
+    ]
+  },
+  {
+    "id": "bowl-frango",
+    "name": "Bowl de Frango",
+    "description": "Inclui alface, tomate, repolho em conserva, cebola ao sumac, picles, fatia de pão, grão-de-bico crocante e pepino.",
+    "category": "bowls",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 38
+      },
+      {
+        "label": "Lendário",
+        "amount": 45
+      }
+    ],
+    "options": [
+      {
+        "label": "Escolha a base",
+        "choices": [
+          "Salada Verde",
+          "Arroz",
+          "Batata com coentro"
+        ]
+      },
+      {
+        "label": "Escolha até 2 molhos",
+        "choices": [
+          "Tahini",
+          "Molho Branco",
+          "Calda de Romã",
+          "Alho",
+          "Alho Picante",
+          "Manga",
+          "Pistache",
+          "Trufado"
+        ]
+      },
+      {
+        "label": "Extra",
+        "choices": [
+          "Picante da Casa (grátis)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bowl-falafel",
+    "name": "Bowl de Falafel",
+    "description": "Inclui alface, tomate, repolho em conserva, cebola ao sumac, picles, fatia de pão, grão-de-bico crocante e pepino.",
+    "category": "bowls",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 38
+      },
+      {
+        "label": "Lendário",
+        "amount": 45
+      }
+    ],
+    "options": [
+      {
+        "label": "Escolha a base",
+        "choices": [
+          "Salada Verde",
+          "Arroz",
+          "Batata com coentro"
+        ]
+      },
+      {
+        "label": "Escolha até 2 molhos",
+        "choices": [
+          "Tahini",
+          "Molho Branco",
+          "Calda de Romã",
+          "Alho",
+          "Alho Picante",
+          "Manga",
+          "Pistache",
+          "Trufado"
+        ]
+      },
+      {
+        "label": "Extra",
+        "choices": [
+          "Picante da Casa (grátis)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bowl-carne",
+    "name": "Bowl de Carne",
+    "description": "Inclui alface, tomate, repolho em conserva, cebola ao sumac, picles, fatia de pão, grão-de-bico crocante e pepino.",
+    "category": "bowls",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 42
+      },
+      {
+        "label": "Lendário",
+        "amount": 49
+      }
+    ],
+    "options": [
+      {
+        "label": "Escolha a base",
+        "choices": [
+          "Salada Verde",
+          "Arroz",
+          "Batata com coentro"
+        ]
+      },
+      {
+        "label": "Escolha até 2 molhos",
+        "choices": [
+          "Tahini",
+          "Molho Branco",
+          "Calda de Romã",
+          "Alho",
+          "Alho Picante",
+          "Manga",
+          "Pistache",
+          "Trufado"
+        ]
+      },
+      {
+        "label": "Extra",
+        "choices": [
+          "Picante da Casa (grátis)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bowl-misto",
+    "name": "Bowl de Misto",
+    "description": "Inclui alface, tomate, repolho em conserva, cebola ao sumac, picles, fatia de pão, grão-de-bico crocante e pepino.",
+    "category": "bowls",
+    "prices": [
+      {
+        "label": "Regular",
+        "amount": 40
+      },
+      {
+        "label": "Lendário",
+        "amount": 47
+      }
+    ],
+    "options": [
+      {
+        "label": "Escolha a base",
+        "choices": [
+          "Salada Verde",
+          "Arroz",
+          "Batata com coentro"
+        ]
+      },
+      {
+        "label": "Escolha até 2 molhos",
+        "choices": [
+          "Tahini",
+          "Molho Branco",
+          "Calda de Romã",
+          "Alho",
+          "Alho Picante",
+          "Manga",
+          "Pistache",
+          "Trufado"
+        ]
+      },
+      {
+        "label": "Extra",
+        "choices": [
+          "Picante da Casa (grátis)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mini-sanduiches",
+    "name": "Caixa de Mini Sanduíches",
+    "description": "6 mini sanduíches, batata com coentro temperada e picles, 1 copo de salada de repolho e 4 molhos à sua escolha.",
+    "category": "bowls",
+    "prices": [
+      {
+        "label": "Caixa",
+        "amount": 200
+      }
+    ]
+  },
+  {
+    "id": "caixa-familiar",
+    "name": "Caixa Familiar",
+    "description": "5 porções de proteína com arroz, homus e ervas, batata com coentro, cebola ao sumac, tomate, calda de romã, alface, repolho em conserva, fatias de pão e 3 molhos à sua escolha.",
+    "category": "bowls",
+    "prices": [
+      {
+        "label": "Caixa",
+        "amount": 225
+      }
+    ]
+  },
+  {
+    "id": "melancia-queijo",
+    "name": "Salada de Melancia e Queijo",
+    "description": "Salada para acompanhar sua refeição.",
+    "category": "bowls",
+    "prices": [
+      {
+        "label": "Porção",
+        "amount": 25
+      }
+    ]
+  },
+  {
+    "id": "salada-verde",
+    "name": "Salada Verde",
+    "description": "Salada para acompanhar sua refeição.",
+    "category": "bowls",
+    "prices": [
+      {
+        "label": "Porção",
+        "amount": 25
+      }
+    ]
+  },
+  {
+    "id": "coleslaw",
+    "name": "Copo de Coleslaw",
+    "description": "Salada para acompanhar sua refeição.",
+    "category": "bowls",
+    "prices": [
+      {
+        "label": "Porção",
+        "amount": 12
+      }
+    ]
+  },
+  {
+    "id": "limonada-tradicional",
+    "name": "Limonada Tradicional",
+    "description": "Limonada artesanal da casa.",
+    "category": "bebidas",
+    "prices": [
+      {
+        "label": "Unidade",
+        "amount": 12
+      }
+    ]
+  },
+  {
+    "id": "limonada-rosas",
+    "name": "Limonada de Rosas",
+    "description": "Limonada artesanal da casa.",
+    "category": "bebidas",
+    "prices": [
+      {
+        "label": "Unidade",
+        "amount": 12
+      }
+    ]
+  },
+  {
+    "id": "limonada-pistache",
+    "name": "Limonada de Pistache",
+    "description": "Limonada artesanal da casa.",
+    "category": "bebidas",
+    "prices": [
+      {
+        "label": "Unidade",
+        "amount": 12
+      }
+    ]
+  },
+  {
+    "id": "limonada-zaatar",
+    "name": "Limonada de Zaatar",
+    "description": "Limonada artesanal da casa.",
+    "category": "bebidas",
+    "prices": [
+      {
+        "label": "Unidade",
+        "amount": 12
+      }
+    ]
+  },
+  {
+    "id": "caipirinha-zaatar",
+    "name": "Caipirinha de Za'atar",
+    "description": "Drink da casa, também em garrafa para levar.",
+    "category": "bebidas"
+  },
+  {
+    "id": "heineken",
+    "name": "Heineken",
+    "description": "Cerveja gelada.",
+    "category": "bebidas"
+  },
+  {
+    "id": "morangos-chocolate",
+    "name": "Morangos Cobertos com Chocolate",
+    "description": "Morangos com cobertura de chocolate.",
+    "category": "doces",
+    "prices": [
+      {
+        "label": "Unidade",
+        "amount": 20
+      }
+    ]
+  },
+  {
+    "id": "brownie",
+    "name": "Monte seu Brownie",
+    "description": "Monte com a fruta, o recheio e a cobertura de sua preferência.",
+    "category": "doces",
+    "prices": [
+      {
+        "label": "Unidade",
+        "amount": 20
+      }
+    ],
+    "options": [
+      {
+        "label": "Escolha sua fruta",
+        "choices": [
+          "Morango",
+          "Manga"
+        ]
+      },
+      {
+        "label": "Escolha seu recheio",
+        "choices": [
+          "Caramelo",
+          "Chocolate",
+          "Chocolate Branco com Cookies",
+          "Pistache com Kunafa"
+        ]
+      },
+      {
+        "label": "Escolha sua cobertura",
+        "choices": [
+          "Amêndoas",
+          "Avelã",
+          "Pistache",
+          "Oreo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "panqueca",
+    "name": "Monte sua Panqueca",
+    "description": "Monte com a fruta, o recheio e a cobertura de sua preferência.",
+    "category": "doces",
+    "prices": [
+      {
+        "label": "Unidade",
+        "amount": 20
+      }
+    ],
+    "options": [
+      {
+        "label": "Escolha sua fruta",
+        "choices": [
+          "Morango",
+          "Manga"
+        ]
+      },
+      {
+        "label": "Escolha seu recheio",
+        "choices": [
+          "Caramelo",
+          "Chocolate",
+          "Chocolate Branco com Cookies",
+          "Pistache com Kunafa"
+        ]
+      },
+      {
+        "label": "Escolha sua cobertura",
+        "choices": [
+          "Amêndoas",
+          "Avelã",
+          "Pistache",
+          "Oreo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "morango-dubai",
+    "name": "Dubai Morango com Chocolate",
+    "description": "Morango, pistache com kunafa e chocolate.",
+    "category": "doces",
+    "prices": [
+      {
+        "label": "Unidade",
+        "amount": 25
+      }
+    ]
+  },
+  {
+    "id": "shawarma-doce",
+    "name": "Shawarma Doce",
+    "description": "Versão doce do clássico da casa.",
+    "category": "doces"
+  }
 ];
 
 export const REVIEWS: Review[] = [

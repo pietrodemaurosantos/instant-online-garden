@@ -126,8 +126,8 @@ function Index() {
                 Cardápio &amp; Destaques
               </h2>
               <p className="mt-3 max-w-xl text-muted-foreground">
-                Disponível nos tamanhos Regular e Lendário, com molhos generosos de romã, manga e
-                picante. Média de {RESTAURANT.priceRange}.
+                Shawarmas, bowls, caixas para compartilhar, saladas, limonadas e doces.
+                Preços conforme o cardápio fotografado em novembro de 2025; confirme os valores atuais com a casa.
               </p>
             </div>
             <div
@@ -162,7 +162,7 @@ function Index() {
             {visibleItems.map((item) => (
               <article
                 key={item.id}
-                className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6"
+                className="flex flex-col justify-between rounded-lg border border-border bg-card p-6"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
@@ -184,7 +184,25 @@ function Index() {
                   <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
                     {item.description}
                   </p>
+                  {item.options?.map((option) => (
+                    <div key={option.label} className="mt-4 text-sm">
+                      <p className="font-medium">{option.label}</p>
+                      <p className="mt-1 text-muted-foreground">{option.choices.join(" · ")}</p>
+                    </div>
+                  ))}
                 </div>
+                {item.prices ? (
+                  <dl className="mt-5 space-y-2 border-t border-border pt-4 text-sm">
+                    {item.prices.map((price) => (
+                      <div key={price.label} className="flex justify-between gap-3">
+                        <dt className="text-muted-foreground">{price.label}</dt>
+                        <dd className="shrink-0 font-semibold tabular-nums text-primary">
+                          {price.amount.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : <p className="mt-5 text-sm text-muted-foreground">Preço a consultar</p>}
               </article>
             ))}
           </div>
