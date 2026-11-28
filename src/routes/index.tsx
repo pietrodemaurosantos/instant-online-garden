@@ -111,7 +111,15 @@ function Index() {
 
       <main>
         {/* Cardápio */}
-        <section id="cardapio" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+        <section id="cardapio" className="relative isolate overflow-hidden bg-background">
+          <img
+            src={activePhoto.src}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover opacity-15"
+            loading="lazy"
+          />
+          <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
@@ -193,10 +201,18 @@ function Index() {
               <span className="mt-2 block text-xs">Imagem ilustrativa.</span>
             </figcaption>
           </figure>
+          </div>
         </section>
 
         {/* Sobre a Casa */}
-        <section id="sobre" className="bg-surface-warm py-20 md:py-28">
+        <section id="sobre" className="relative isolate overflow-hidden bg-surface-warm py-20 md:py-28">
+          <img
+            src={fachada.url}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center opacity-20"
+            loading="lazy"
+          />
           <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-12 md:items-center">
             <div className="md:col-span-7">
               <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
@@ -235,7 +251,15 @@ function Index() {
         </section>
 
         {/* Avaliações */}
-        <section id="avaliacoes" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+        <section id="avaliacoes" className="relative isolate overflow-hidden bg-accent/20">
+          <img
+            src={MENU_PHOTOS.bebidas.src}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover opacity-15"
+            loading="lazy"
+          />
+          <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
@@ -268,6 +292,7 @@ function Index() {
                 </footer>
               </blockquote>
             ))}
+          </div>
           </div>
         </section>
       </main>

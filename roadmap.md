@@ -1,4 +1,6 @@
 # Ajustes do Habibi Beirut
+- [x] Aplicar fundos próprios ao Cardápio, A Casa e Avaliações, preservando a seção Visite o Habibi Beirut; conferidos no computador e celular.
+- [ ] Inserir todo o cardápio oficial — aguardando fotos ou PDF com todos os itens e preços; os materiais enviados contêm somente destaques.
 - [x] Substituir o fundo pela foto real da fachada enviada do Google Maps.
 - [x] Mostrar somente as fotos da categoria escolhida no cardápio e conferir as quatro opções no computador e celular; fotos do cardápio identificadas como ilustrativas.
 - [x] Aplicar as cores confirmadas nas fotos enviadas: azul da fachada, azul/turquesa, laranja, amarelo, preto e branco do logotipo; conferidas no computador e celular.
