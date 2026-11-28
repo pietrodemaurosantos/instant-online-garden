@@ -1,6 +1,6 @@
 # Ajustes do Habibi Beirut
-- [ ] Substituir o fundo pela foto real da fachada enviada do Google Maps.
-- [ ] Mostrar somente as fotos da categoria escolhida no cardápio e conferir as quatro opções no computador e celular.
+- [x] Substituir o fundo pela foto real da fachada enviada do Google Maps.
+- [x] Mostrar somente as fotos da categoria escolhida no cardápio e conferir as quatro opções no computador e celular; fotos do cardápio identificadas como ilustrativas.
 - [x] Aplicar as cores confirmadas nas fotos enviadas: azul da fachada, azul/turquesa, laranja, amarelo, preto e branco do logotipo; conferidas no computador e celular.
 - [x] Conectar o pedido on-line — entrega pela Keeta, link oficial enviado pelo usuário ativado nos botões do topo e da seção "Visite o Habibi Beirut".
 - [x] Conectar Instagram — perfil oficial enviado pelo usuário (instagram.com/habibibeirut.sp/reels/) ativado no botão da seção "Visite o Habibi Beirut".
