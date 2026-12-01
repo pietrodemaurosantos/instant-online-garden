@@ -2,6 +2,16 @@ import { describe, expect, it } from "vitest";
 import { MENU_ITEMS } from "@/data/habibi";
 
 describe("Prices transcribed from the November 2025 menu photos", () => {
+  it.each(["bowl-frango", "bowl-falafel", "bowl-carne", "bowl-misto"])("keeps the photographed R$12 combo for %s", (id) => {
+    expect(MENU_ITEMS.find((item) => item.id === id)?.additions?.[0]).toEqual({
+      name: "Adicione um Combo", description: "Salada de repolho + limonada artesanal", amount: 12,
+    });
+  });
+  it.each(["bowl-frango", "bowl-falafel", "bowl-carne", "bowl-misto"])("leaves the obscured extra protein price unspecified for %s", (id) => {
+    const addition = MENU_ITEMS.find((item) => item.id === id)?.additions?.[1];
+    expect(addition).toEqual({ name: "Extra de proteína", description: "Mais proteína no seu bowl." });
+    expect(addition).not.toHaveProperty("amount");
+  });
   it.each([
     ["tradicional-frango", 28, 33], ["tradicional-falafel", 28, 33],
     ["tradicional-carne", 33, 38], ["tradicional-misto", 30, 35],

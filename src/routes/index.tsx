@@ -190,6 +190,17 @@ function Index() {
                       <p className="mt-1 text-muted-foreground">{option.choices.join(" · ")}</p>
                     </div>
                   ))}
+                  {item.additions?.map((addition) => (
+                    <div key={addition.name} className="mt-4 border-t border-border pt-4 text-sm">
+                      <p className="font-medium">{addition.name}</p>
+                      <p className="mt-1 text-muted-foreground">{addition.description}</p>
+                      <p className="mt-2 font-semibold text-primary">
+                        {addition.amount === undefined
+                          ? "Preço a consultar"
+                          : `+ ${addition.amount.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}`}
+                      </p>
+                    </div>
+                  ))}
                 </div>
                 {item.prices ? (
                   <dl className="mt-5 space-y-2 border-t border-border pt-4 text-sm">

@@ -7,6 +7,7 @@ export interface MenuItem {
   category: MenuCategory;
   badge?: string;
   prices?: { label: string; amount: number }[];
+  additions?: { name: string; description: string; amount?: number }[];
   options?: { label: string; choices: string[] }[];
 }
 
@@ -50,6 +51,11 @@ export const MENU_CATEGORIES: { id: MenuCategory; label: string }[] = [
   { id: "bowls", label: "Bowls & Caixas" },
   { id: "bebidas", label: "Limonadas & Drinks" },
   { id: "doces", label: "Doces" },
+];
+
+const BOWL_ADDITIONS: NonNullable<MenuItem["additions"]> = [
+  { name: "Adicione um Combo", description: "Salada de repolho + limonada artesanal", amount: 12 },
+  { name: "Extra de proteína", description: "Mais proteína no seu bowl." },
 ];
 
 export const MENU_ITEMS: MenuItem[] = [
@@ -231,6 +237,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     "id": "bowl-frango",
+    additions: BOWL_ADDITIONS,
     "name": "Bowl de Frango",
     "description": "Inclui alface, tomate, repolho em conserva, cebola ao sumac, picles, fatia de pão, grão-de-bico crocante e pepino.",
     "category": "bowls",
@@ -276,6 +283,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     "id": "bowl-falafel",
+    additions: BOWL_ADDITIONS,
     "name": "Bowl de Falafel",
     "description": "Inclui alface, tomate, repolho em conserva, cebola ao sumac, picles, fatia de pão, grão-de-bico crocante e pepino.",
     "category": "bowls",
@@ -321,6 +329,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     "id": "bowl-carne",
+    additions: BOWL_ADDITIONS,
     "name": "Bowl de Carne",
     "description": "Inclui alface, tomate, repolho em conserva, cebola ao sumac, picles, fatia de pão, grão-de-bico crocante e pepino.",
     "category": "bowls",
@@ -366,6 +375,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     "id": "bowl-misto",
+    additions: BOWL_ADDITIONS,
     "name": "Bowl de Misto",
     "description": "Inclui alface, tomate, repolho em conserva, cebola ao sumac, picles, fatia de pão, grão-de-bico crocante e pepino.",
     "category": "bowls",
