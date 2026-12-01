@@ -9,7 +9,6 @@ import {
   MENU_CATEGORIES,
   MENU_ITEMS,
   RESTAURANT,
-  REVIEWS,
   type MenuCategory,
 } from "@/data/habibi";
 
@@ -194,7 +193,7 @@ function Index() {
                     <div key={addition.name} className="mt-4 border-t border-border pt-4 text-sm">
                       <p className="font-medium">{addition.name}</p>
                       <p className="mt-1 text-muted-foreground">{addition.description}</p>
-                      <p className="mt-2 font-semibold text-primary">
+                      <p className="mt-2 text-base font-semibold text-primary">
                         {addition.amount === undefined
                           ? "Preço a consultar"
                           : `+ ${addition.amount.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}`}
@@ -207,7 +206,7 @@ function Index() {
                     {item.prices.map((price) => (
                       <div key={price.label} className="flex justify-between gap-3">
                         <dt className="text-muted-foreground">{price.label}</dt>
-                        <dd className="shrink-0 font-semibold tabular-nums text-primary">
+                        <dd className="shrink-0 text-base font-semibold tabular-nums text-primary">
                           {price.amount.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
                         </dd>
                       </div>
@@ -306,21 +305,15 @@ function Index() {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {REVIEWS.map((review) => (
-              <blockquote
-                key={review.id}
-                className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6"
-              >
-                <p className="text-base leading-relaxed text-card-foreground">
-                  &ldquo;{review.text}&rdquo;
-                </p>
-                <footer className="mt-5 flex items-center justify-between border-t border-border pt-4 text-sm">
-                  <span className="font-medium text-foreground">{review.author}</span>
-                  <span className="text-muted-foreground">{review.meta}</span>
-                </footer>
-              </blockquote>
-            ))}
+          <div className="mt-8">
+            <RestaurantLink
+              href={RESTAURANT.mapsUrl}
+              variant="default"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              Ver avaliações no Google
+              <ExternalLink className="h-4 w-4" />
+            </RestaurantLink>
           </div>
           </div>
         </section>
