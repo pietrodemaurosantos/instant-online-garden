@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Clock, ExternalLink, MapPin, Phone, Star } from "lucide-react";
 import { RestaurantLink } from "@/components/restaurant-link";
 import { Button } from "@/components/ui/button";
-import fachada from "@/assets/habibi-fachada.jpg.asset.json";
+import fachada from "@/assets/habibi-fachada.jpg";
 import { MENU_PHOTOS } from "@/data/menu-photos";
 import {
   MENU_CATEGORIES,
@@ -44,7 +44,7 @@ function Index() {
       {/* Hero full-bleed */}
       <header className="relative min-h-[88vh] flex flex-col justify-between overflow-hidden bg-hero-overlay text-hero-foreground">
         <img
-          src={fachada.url}
+          src={fachada}
           alt="Fachada azul do Habibi Beirut, com mesas laranjas e cadeiras azuis na Rua Cubatão"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
@@ -235,7 +235,7 @@ function Index() {
         {/* Sobre a Casa */}
         <section id="sobre" className="relative isolate overflow-hidden bg-surface-warm py-20 md:py-28">
           <img
-            src={fachada.url}
+            src={fachada}
             alt=""
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center opacity-20"
