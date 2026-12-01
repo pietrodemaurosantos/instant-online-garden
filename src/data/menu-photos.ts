@@ -21,7 +21,7 @@ export const MENU_PHOTOS: Record<MenuCategory, MenuPhoto> = {
   bowls: {
     src: bowls,
     alt: "Bowl de shawarma com batatas, salada fresca e picles",
-    title: "Bowls & Caixas",
+    title: "Bowls, Caixas e Saladas",
     description: "Carne à escolha, batatas coradas, salada fresca, picles e molhos.",
   },
   bebidas: {

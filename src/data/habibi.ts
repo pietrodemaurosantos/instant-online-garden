@@ -48,14 +48,13 @@ export const RESTAURANT = {
 
 export const MENU_CATEGORIES: { id: MenuCategory; label: string }[] = [
   { id: "shawarmas", label: "Shawarmas" },
-  { id: "bowls", label: "Bowls & Caixas" },
+  { id: "bowls", label: "Bowls, Caixas e Saladas" },
   { id: "bebidas", label: "Limonadas & Drinks" },
   { id: "doces", label: "Doces" },
 ];
 
 const BOWL_ADDITIONS: NonNullable<MenuItem["additions"]> = [
   { name: "Adicione um Combo", description: "Salada de repolho + limonada artesanal", amount: 12 },
-  { name: "Extra de proteína", description: "Mais proteína no seu bowl." },
 ];
 
 export const MENU_ITEMS: MenuItem[] = [
@@ -109,7 +108,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     "id": "tradicional-misto",
-    "name": "Shawarma Tradicional de Misto",
+    "name": "Shawarma Tradicional Misto",
     "description": "Pão recém-assado, alface, tomate, picles, calda de romã e molho de alho tradicional ou picante.",
     "category": "shawarmas",
     "prices": [
@@ -173,7 +172,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     "id": "habibi-misto",
-    "name": "Habibi Beirut Shawarma de Misto",
+    "name": "Habibi Beirut Shawarma Misto",
     "description": "Pão recém-assado, alface, tomate e picles, finalizado com molho branco e um toque de zaatar.",
     "category": "shawarmas",
     "prices": [
@@ -247,7 +246,7 @@ export const MENU_ITEMS: MenuItem[] = [
         "amount": 38
       },
       {
-        "label": "Lendário",
+        "label": "Lendário (mais proteína)",
         "amount": 45
       }
     ],
@@ -293,7 +292,7 @@ export const MENU_ITEMS: MenuItem[] = [
         "amount": 38
       },
       {
-        "label": "Lendário",
+        "label": "Lendário (mais proteína)",
         "amount": 45
       }
     ],
@@ -339,7 +338,7 @@ export const MENU_ITEMS: MenuItem[] = [
         "amount": 42
       },
       {
-        "label": "Lendário",
+        "label": "Lendário (mais proteína)",
         "amount": 49
       }
     ],
@@ -376,7 +375,7 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     "id": "bowl-misto",
     additions: BOWL_ADDITIONS,
-    "name": "Bowl de Misto",
+    "name": "Bowl Misto",
     "description": "Inclui alface, tomate, repolho em conserva, cebola ao sumac, picles, fatia de pão, grão-de-bico crocante e pepino.",
     "category": "bowls",
     "prices": [
@@ -385,7 +384,7 @@ export const MENU_ITEMS: MenuItem[] = [
         "amount": 40
       },
       {
-        "label": "Lendário",
+        "label": "Lendário (mais proteína)",
         "amount": 47
       }
     ],

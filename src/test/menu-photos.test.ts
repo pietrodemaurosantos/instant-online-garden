@@ -9,7 +9,7 @@ describe("Menu category photo selection", () => {
   it("selects shawarma photography for Shawarmas", () => {
     expect(MENU_PHOTOS.shawarmas.src).toBe(shawarmas);
   });
-  it("selects bowl photography for Bowls & Caixas", () => {
+  it("selects bowl photography for Bowls, Caixas e Saladas", () => {
     expect(MENU_PHOTOS.bowls.src).toBe(bowls);
   });
   it("selects lemonade photography for Limonadas & Drinks", () => {
