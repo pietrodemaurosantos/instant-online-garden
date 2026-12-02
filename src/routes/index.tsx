@@ -9,6 +9,7 @@ import {
   MENU_CATEGORIES,
   MENU_ITEMS,
   RESTAURANT,
+  REVIEWS,
   type MenuCategory,
 } from "@/data/habibi";
 
@@ -305,16 +306,24 @@ function Index() {
             </div>
           </div>
 
-          <div className="mt-8">
-            <RestaurantLink
-              href={RESTAURANT.mapsUrl}
-              variant="default"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-            >
-              Ver avaliações no Google
-              <ExternalLink className="h-4 w-4" />
-            </RestaurantLink>
-          </div>
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {REVIEWS.map((review) => (
+              <li
+                key={review.id}
+                className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm"
+              >
+                <p className="text-sm leading-relaxed text-card-foreground">
+                  &ldquo;{review.text}&rdquo;
+                </p>
+                <div className="mt-auto pt-5">
+                  <p className="font-display text-base font-semibold text-foreground">
+                    {review.author}
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">{review.meta}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
           </div>
         </section>
       </main>

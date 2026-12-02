@@ -650,27 +650,39 @@ export const MENU_ITEMS: MenuItem[] = [
 
 export const REVIEWS: Review[] = [
   {
-    id: "babi",
-    author: "Babi Salles",
-    meta: "Local Guide · 5 estrelas",
-    text: "Meu avô era libanês, então cresci com a influência da comida árabe dentro de casa, e ouso dizer que ele mandava muito bem. Assim como o pessoal do Habibi Beirut.",
-  },
-  {
     id: "rafael",
     author: "Rafael Manzoli",
-    meta: "Cliente verificado · 5 estrelas",
-    text: "Quando você provar o Shawarma de carne trufada com calda de romã você vai viciar. Eu comi uma vez e voltei 3 vezes na mesma semana.",
+    meta: "13 avaliações · 2 meses atrás",
+    text: "Cuidado. Quando você provar o Shawarma de carne trufada com calda de romã você VAI viciar. Eu comi uma vez e voltei 3 vezes na mesma semana. Não consigo passar 5 dias sem um.",
   },
   {
     id: "eloisa",
     author: "Eloísa Gerolin",
-    meta: "Local Guide · 5 estrelas",
-    text: "A melhor shawarma da cidade, com toda certeza. Os funcionários são muito simpáticos e atenciosos. A caipirinha de za'atar é um caso sério, deliciosa.",
+    meta: "Local Guide · 61 avaliações · 632 fotos · 2 meses atrás",
+    text: "A melhor Shawarma da cidade, com toda certeza. Os funcionários são muito simpáticos e atenciosos. A caipirinha de Zaatar é um caso sério, deliciosa. Eles fazem e vendem em garrafas.",
   },
   {
     id: "fabio",
     author: "Fabio R. Dantas",
-    meta: "Local Guide · 5 estrelas",
-    text: "Shawarma mais gostoso que eu já comi. Todas as limonadas são incríveis também. Atendimento super rápido e acolhedor.",
+    meta: "Local Guide · 20 avaliações · 2 meses atrás",
+    text: "Shawarma mais gostoso que eu já comi, fui lá duas vezes e a comida excelente. Todas as limonadas são incríveis também. O sabor das comidas e das bebidas surpreende. Super rápido o atendimento e super bem atendidos. Eu e minha mulher voltaremos novamente.",
+  },
+  {
+    id: "mylena",
+    author: "Mylena de Castro",
+    meta: "Local Guide · 59 avaliações · 139 fotos · 7 meses atrás",
+    text: "Sabor único! Pedi o shawarma tradicional de carne, que por sinal estava muito bem temperada! O pão é bem levinho, a combinação de tudo fica perfeito! Um dos melhores que já provei, vale a pena conhecer, com certeza retornarei!",
+  },
+  {
+    id: "bianca",
+    author: "Bianca Coscia",
+    meta: "Local Guide · 77 avaliações · 135 fotos · 3 meses atrás",
+    text: "Absurdo de tão bom! Pedi pelo delivery e fiquei surpresa com a qualidade dos ingredientes, com o tamanho da porção e com o sabor indescritível. Virou um dos meus lugares favoritos e já quero indicar pra todo mundo e ir umas 300 vezes.",
+  },
+  {
+    id: "ricardo",
+    author: "Ricardo C.",
+    meta: "Local Guide · 104 avaliações · 442 fotos · 7 meses atrás",
+    text: "Um dos melhores shawarmas que já comi!! Eles chamam de \"shawêrma\". O atendimento é super simpático e rápido. O lanche é muito saboroso e dá para sentir a qualidade da carne e dos ingredientes. Já entrou no meu roteiro gastronômico de São Paulo a partir de hoje!!",
   },
 ];
